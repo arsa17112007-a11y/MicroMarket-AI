@@ -49,8 +49,12 @@ export const NAV_ITEMS = NAV_GROUPS.flatMap((g) => g.items);
 export function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobileOpen }) {
   const navContent = (
     <div className="flex flex-col h-full">
-      <div className="px-4 py-4 border-b border-slate-800/80 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-3 min-w-0">
+      <div
+        className={`border-b border-slate-800/80 flex gap-2 ${
+          collapsed ? "flex-col items-center px-2 py-3.5" : "items-center justify-between px-4 py-4"
+        }`}
+      >
+        <div className={`flex items-center gap-3 min-w-0 ${collapsed ? "justify-center" : ""}`}>
           <div className="w-9 h-9 rounded-lg bg-teal-600 flex items-center justify-center text-white font-bold shrink-0">
             <Store className="w-5 h-5" />
           </div>
@@ -65,7 +69,7 @@ export function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobileOpen }) 
           type="button"
           onClick={() => setCollapsed(!collapsed)}
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-          className="hidden lg:inline-flex p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 transition-colors"
+          className="hidden lg:inline-flex p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 transition-colors shrink-0"
         >
           {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
         </button>
@@ -126,7 +130,7 @@ export function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobileOpen }) 
   return (
     <>
       <aside
-        className={`hidden lg:flex flex-col shrink-0 bg-[#080f1e] border-r border-slate-800/90 min-h-screen transition-all duration-200 ${
+        className={`hidden lg:flex flex-col shrink-0 bg-[#080f1e] border-r border-slate-800/90 sticky top-0 h-screen transition-all duration-200 ${
           collapsed ? "w-[72px]" : "w-64"
         }`}
       >

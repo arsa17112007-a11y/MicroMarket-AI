@@ -78,7 +78,7 @@ export function InventoryPage() {
 
       {isLoading ? (
         <LoadingSpinner label="Loading reorder recommendations..." />
-      ) : recs.length === 0 ? (
+      ) : recs.length === 0 && !riskFilter && !statusFilter ? (
         <EmptyState
           title="No Inventory Recommendations Yet"
           description="Train the AI forecasting model first so MicroMarket AI can compute Reorder Points, Safety Stock, and Suggested Order Quantities."
@@ -108,7 +108,14 @@ export function InventoryPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/70">
-                  {recs.map((r) => (
+                  {recs.length === 0 ? (
+                    <tr>
+                      <td colSpan={9} className="py-8 text-center text-slate-400">
+                        No reorder recommendations match the selected status or risk filter.
+                      </td>
+                    </tr>
+                  ) : (
+                    recs.map((r) => (
                     <tr key={r.id} className="hover:bg-slate-800/40 transition-colors">
                       <td className="py-3 px-3">
                         <p className="font-semibold text-white">{r.product_name}</p>
@@ -152,7 +159,8 @@ export function InventoryPage() {
                         )}
                       </td>
                     </tr>
-                  ))}
+                    ))
+                  )}
                 </tbody>
               </table>
             </div>

@@ -56,8 +56,8 @@ export function KpiCard({ label, value, hint, icon: Icon, tone = "default" }) {
     <div className="bg-[#0c1425] rounded-xl border border-slate-800/90 p-5 flex items-start justify-between gap-3 shadow-sm shadow-black/25 hover:border-slate-700 transition-colors">
       <div className="min-w-0">
         <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">{label}</p>
-        <p className="text-2xl font-bold text-white mt-1.5 tracking-tight truncate">{value}</p>
-        {hint && <p className="text-xs text-slate-400 mt-1 truncate">{hint}</p>}
+        <p className="text-xl sm:text-2xl font-bold text-white mt-1.5 tracking-tight leading-snug">{value}</p>
+        {hint && <p className="text-xs text-slate-400 mt-1 leading-snug">{hint}</p>}
       </div>
       {Icon && (
         <div className={`p-2.5 rounded-lg border shrink-0 ${toneRing}`}>

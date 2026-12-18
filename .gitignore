@@ -1,0 +1,42 @@
+# Python & Flask
+backend/.venv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ML Artifacts & Local SQLite Databases
+backend/ml_artifacts/*.joblib
+data/*.db
+data/*.db-wal
+data/*.db-shm
+*.sqlite
+*.sqlite3
+
+# Node.js & Vite
+frontend/node_modules/
+node_modules/
+frontend/dist/
+dist/
+npm-debug.log*
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+*.pem
+*.key
+*credentials*
+*.secret*
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

@@ -9,7 +9,7 @@ services:
     healthCheckPath: /api/v1/health
     envVars:
       - key: PYTHON_VERSION
-        value: 3.12.10
+        value: 3.12.11
       - key: FLASK_DEBUG
         value: "false"
       - key: AUTO_BOOTSTRAP_DEMO

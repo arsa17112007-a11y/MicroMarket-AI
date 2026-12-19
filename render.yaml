@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: micromarket-ai-backend
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 1 --threads 2 -b 0.0.0.0:$PORT wsgi:app
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: FLASK_DEBUG
+        value: "false"
+      - key: AUTO_BOOTSTRAP_DEMO
+        value: "true"
+      - key: MICROMARKET_DB_PATH
+        value: /tmp/micromarket.db
+      - key: MICROMARKET_ML_DIR
+        value: /tmp/ml_artifacts
+      - key: CORS_ORIGINS
+        value: http://localhost:5173

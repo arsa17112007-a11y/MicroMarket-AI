@@ -19,10 +19,11 @@ MicroMarket AI stores transactional data in **SQLite** (`data/micromarket.db`) a
 ## 2. Environment Variables
 
 ### Backend (`backend/.env` or hosting dashboard)
-- `MICROMARKET_DB_PATH` — Absolute path to persistent SQLite file (e.g., `/home/<username>/MicroMarket-AI/data/micromarket.db`)
-- `MICROMARKET_ML_DIR` — Absolute path to persistent ML artifacts folder (e.g., `/home/<username>/MicroMarket-AI/backend/ml_artifacts`)
+- `MICROMARKET_DB_PATH` — Absolute path to persistent SQLite file (e.g., `/home/<username>/MicroMarket-AI/data/micromarket.db` on PythonAnywhere, or `/tmp/micromarket.db` on Render Free)
+- `MICROMARKET_ML_DIR` — Absolute path to persistent ML artifacts folder (e.g., `/home/<username>/MicroMarket-AI/backend/ml_artifacts`, or `/tmp/ml_artifacts` on Render Free)
 - `CORS_ORIGINS` — Exact frontend origin(s), comma-separated (e.g., `https://micromarket-ai.vercel.app`)
 - `FLASK_DEBUG` — Must be `false` in production (default)
+- `AUTO_BOOTSTRAP_DEMO` — Optional (`false` by default). Set to `true` on ephemeral demo hosts like Render Free so an empty DB automatically seeds 90-day synthetic demo data (`seed=42`) and trains the initial 14-day forecast model on startup. Never overwrites existing `DEMO` or `LIVE` data.
 
 ### Frontend (`frontend/.env` or Vercel Environment Variables)
 - `VITE_API_BASE_URL` — Public backend origin without trailing slash (e.g., `https://<username>.pythonanywhere.com`)
@@ -62,7 +63,7 @@ MicroMarket AI stores transactional data in **SQLite** (`data/micromarket.db`) a
    ```
 4. Click **Reload** and verify `https://<username>.pythonanywhere.com/api/v1/health` returns `200 OK`.
 
-*(Alternative for Linux/Docker hosts with persistent volumes: `gunicorn -w 2 -b 0.0.0.0:$PORT wsgi:app`)*
+*(Alternative for Render Free temporary hackathon demo using `render.yaml`: connect the repo on Render, set `CORS_ORIGINS` to your Vercel URL, and Render will use `gunicorn -w 1 --threads 2 -b 0.0.0.0:$PORT wsgi:app` with `AUTO_BOOTSTRAP_DEMO=true`.)*
 
 ### Step B: Deploy Frontend on Vercel (Free Tier)
 1. Import `arsa17112007-a11y/MicroMarket-AI` in **Vercel**.

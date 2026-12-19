@@ -15,5 +15,6 @@ class Config:
         for origin in os.environ.get("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
         if origin.strip()
     ]
+    AUTO_BOOTSTRAP_DEMO = os.environ.get("AUTO_BOOTSTRAP_DEMO", "false").lower() == "true"
     DEFAULT_SERVICE_LEVEL_Z = 1.65  # 95% service level
     REVIEW_PERIOD_DAYS = 7

@@ -34,6 +34,8 @@ def create_app(config_overrides: dict | None = None) -> Flask:
     app.register_blueprint(explain_bp)
     app.register_blueprint(simulator_bp)
 
+    _bootstrap_demo_if_empty(app)
+
     @app.get("/api/v1/health")
     def health():
         with get_db() as conn:
@@ -66,3 +68,32 @@ def create_app(config_overrides: dict | None = None) -> Flask:
         return jsonify(result), 200
 
     return app
+
+
+def _bootstrap_demo_if_empty(app: Flask) -> None:
+    """
+    Opt-in startup bootstrap for ephemeral free-tier demos (e.g. Render Free).
+    Seeds 90-day synthetic demo data (seed=42) and trains the initial 14-day model
+    only when AUTO_BOOTSTRAP_DEMO=true, TESTING=false, and data_mode == 'EMPTY'.
+    """
+    if not app.config.get("AUTO_BOOTSTRAP_DEMO") or app.config.get("TESTING"):
+        return
+
+    with app.app_context():
+        try:
+            with get_db() as conn:
+                meta = conn.execute("SELECT data_mode FROM store_meta WHERE id = 1").fetchone()
+                prod_cnt = conn.execute("SELECT COUNT(*) AS cnt FROM products").fetchone()["cnt"]
+                data_mode = meta["data_mode"] if meta else "EMPTY"
+
+            if data_mode != "EMPTY" or prod_cnt > 0:
+                return
+
+            seed_res = seed_database(app.config["DB_PATH"], days=90, force=False, seed=42)
+            if seed_res.get("seeded"):
+                from app.services.forecast_service import train_and_generate_forecasts
+
+                train_and_generate_forecasts(horizon_days=14)
+                app.logger.info("AUTO_BOOTSTRAP_DEMO: Seeded 90-day demo data and trained 14-day forecast model.")
+        except Exception as exc:
+            app.logger.exception("AUTO_BOOTSTRAP_DEMO failed: %s", exc)
